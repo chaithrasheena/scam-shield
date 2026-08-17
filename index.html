@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Scam Shield</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ==============================
+         HEADER
+    =============================== -->
+
+    <header>
+
+        <div class="container">
+
+            <div>
+
+                <h1>
+                    Scam Shield
+                </h1>
+
+                <p>
+                    Report. Understand. Stay Protected.
+                </p>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <main class="container">
+
+
+        <!-- ==============================
+             INTRO
+        =============================== -->
+
+        <section class="intro">
+
+            <h2>
+                Scam Incident Protection
+            </h2>
+
+            <p>
+                Report suspicious incidents and
+                understand their potential risk level.
+            </p>
+
+        </section>
+
+
+
+        <!-- ==============================
+             DASHBOARD
+        =============================== -->
+
+        <section class="dashboard">
+
+
+            <!-- TOTAL REPORTS -->
+
+            <div class="stat-card">
+
+                <span class="stat-label">
+                    Total Reports
+                </span>
+
+                <strong id="totalReports">
+                    0
+                </strong>
+
+            </div>
+
+
+
+            <!-- MONEY INVOLVED -->
+
+            <div class="stat-card">
+
+                <span class="stat-label">
+                    Money Involved
+                </span>
+
+                <strong id="totalAmount">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+
+            <!-- HIGH RISK -->
+
+            <div class="stat-card">
+
+                <span class="stat-label">
+                    High Risk
+                </span>
+
+                <strong id="highRiskReports">
+                    0
+                </strong>
+
+            </div>
+
+
+
+            <!-- CRITICAL -->
+
+            <div class="stat-card">
+
+                <span class="stat-label">
+                    Critical
+                </span>
+
+                <strong id="criticalReports">
+                    0
+                </strong>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==============================
+             REPORT FORM
+        =============================== -->
+
+        <section class="report-section">
+
+            <h2>
+                Report a Scam
+            </h2>
+
+
+            <form id="scamForm">
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Your Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="10-digit phone number"
+                        maxlength="10"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- AMOUNT -->
+
+                <div class="form-group">
+
+                    <label for="amount">
+                        Amount Involved
+                    </label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="1"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- SCAM TYPE -->
+
+                <div class="form-group">
+
+                    <label for="type">
+                        Scam Type
+                    </label>
+
+                    <select
+                        id="type"
+                        required
+                    >
+
+                        <option value="">
+                            Select scam type
+                        </option>
+
+                        <option value="Fake Customer Care">
+                            Fake Customer Care
+                        </option>
+
+                        <option value="Phishing">
+                            Phishing
+                        </option>
+
+                        <option value="OTP Scam">
+                            OTP Scam
+                        </option>
+
+                        <option value="QR Code Scam">
+                            QR Code Scam
+                        </option>
+
+                        <option value="Investment Scam">
+                            Investment Scam
+                        </option>
+
+                        <option value="UPI Scam">
+                            UPI Scam
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- DATE -->
+
+                <div class="form-group">
+
+                    <label for="date">
+                        Incident Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- TRANSACTION ID -->
+
+                <div class="form-group">
+
+                    <label for="transactionId">
+                        Transaction ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="transactionId"
+                        placeholder="Optional"
+                    >
+
+                </div>
+
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group">
+
+                    <label for="description">
+                        What Happened?
+                    </label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Describe what happened..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+
+                    Submit Scam Report
+
+                </button>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- ==============================
+             REPORTED INCIDENTS
+        =============================== -->
+
+        <section class="reports-section">
+
+
+            <div class="section-header">
+
+                <h2>
+                    Reported Incidents
+                </h2>
+
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search reports..."
+                >
+
+            </div>
+
+
+
+            <div id="reportsContainer">
+
+                <p class="empty-message">
+                    Loading reports...
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <footer>
+
+        Scam Shield © 2026
+
+    </footer>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
